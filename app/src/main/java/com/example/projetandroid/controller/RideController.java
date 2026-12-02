@@ -6,6 +6,7 @@ import com.example.projetandroid.R;
 import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.dao.RideDao;
 import com.example.projetandroid.model.Ride;
+import com.example.projetandroid.model.User;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,9 +18,11 @@ public class RideController {
     public RideController(Context context) { rideDao = new RideDao(context); }
 
     /** @return 0 si OK, sinon l'id du message d'erreur. */
-    public int publish(long driverId, String from, String to, String date, String time, String seats, String price) {
+    public int publish(User driver, String from, String to, String date, String time, String seats, String price) {
         if (from.isEmpty() || to.isEmpty() || date.isEmpty() || time.isEmpty() || seats.isEmpty() || price.isEmpty())
             return R.string.err_fields;
+        if (!driver.isDriver()) return R.string.err_not_driver; // seuls les conducteurs publient
+        long driverId = driver.getId();
         int nb;
         double p;
         try {

@@ -169,8 +169,8 @@ public class RideDetailActivity extends BaseActivity {
                 R.plurals.seats_left, ride.getSeatsLeft(), ride.getSeatsLeft()));
         ((TextView) findViewById(R.id.tv_price)).setText(String.format(Locale.US, "%.1f DT", ride.getPrice()));
 
-        findViewById(R.id.layout_contact).setVisibility(isDriver ? View.GONE : View.VISIBLE);
-        findViewById(R.id.layout_passenger).setVisibility(!isDriver && ride.getSeatsLeft() > 0 ? View.VISIBLE : View.GONE);
+        findViewById(R.id.layout_contact).setVisibility(user.isStudent() ? View.VISIBLE : View.GONE);
+        findViewById(R.id.layout_passenger).setVisibility(user.isStudent() && ride.getSeatsLeft() > 0 ? View.VISIBLE : View.GONE);
         findViewById(R.id.layout_driver).setVisibility(isDriver ? View.VISIBLE : View.GONE);
 
         if (isDriver) {
@@ -191,7 +191,7 @@ public class RideDetailActivity extends BaseActivity {
         Spinner spinner = findViewById(R.id.spinner_seats);
         Integer seats = (Integer) spinner.getSelectedItem();
         if (seats == null) return;
-        int err = bookingController.book(ride, user.getId(), seats);
+        int err = bookingController.book(ride, user, seats);
         if (err != 0) {
             Toast.makeText(this, err, Toast.LENGTH_LONG).show();
             return;

@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import com.example.projetandroid.R;
 import com.example.projetandroid.controller.AuthController;
+import com.example.projetandroid.model.User;
 
 /** Inscription d'un étudiant (vue XML). */
 public class RegisterActivity extends BaseActivity {
@@ -23,6 +25,7 @@ public class RegisterActivity extends BaseActivity {
         EditText email = findViewById(R.id.et_email);
         EditText phone = findViewById(R.id.et_phone);
         EditText password = findViewById(R.id.et_password);
+        RadioGroup roleGroup = findViewById(R.id.rg_role);
 
         // Écouteur IMPLICITE (classe anonyme)
         findViewById(R.id.btn_register).setOnClickListener(new View.OnClickListener() {
@@ -30,7 +33,8 @@ public class RegisterActivity extends BaseActivity {
             public void onClick(View v) {
                 AuthController.Result r = new AuthController(RegisterActivity.this).register(
                         name.getText().toString(), email.getText().toString(),
-                        phone.getText().toString(), password.getText().toString());
+                        phone.getText().toString(), password.getText().toString(),
+                        roleGroup.getCheckedRadioButtonId() == R.id.rb_driver ? User.ROLE_DRIVER : User.ROLE_STUDENT);
                 if (r.ok()) {
                     Toast.makeText(RegisterActivity.this, getString(R.string.welcome, r.user.getName()),
                             Toast.LENGTH_SHORT).show();

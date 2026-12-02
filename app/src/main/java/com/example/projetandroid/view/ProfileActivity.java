@@ -50,15 +50,17 @@ public class ProfileActivity extends BaseActivity {
 
         TextView info = new TextView(this);
         info.setText(user.getEmail() + "\n" + user.getPhone() + "\n"
-                + getString(user.isAdmin() ? R.string.role_admin : R.string.role_student));
+                + getString(user.isAdmin() ? R.string.role_admin : user.isDriver() ? R.string.role_driver : R.string.role_student));
         info.setGravity(Gravity.CENTER);
         info.setPadding(0, 16, 0, 32);
         root.addView(info);
 
-        if (!user.isAdmin()) {
-            // Écouteurs implicites + Intents explicites
+        // Écouteurs implicites + Intents explicites (boutons selon le rôle)
+        if (user.isStudent()) {
             root.addView(button(R.string.title_my_bookings,
                     v -> startActivity(new Intent(this, MyBookingsActivity.class))));
+        }
+        if (user.isDriver()) {
             root.addView(button(R.string.title_my_rides,
                     v -> startActivity(new Intent(this, RideListActivity.class)
                             .putExtra(RideListActivity.EXTRA_MINE, true))));

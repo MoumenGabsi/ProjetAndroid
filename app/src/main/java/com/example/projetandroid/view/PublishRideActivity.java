@@ -30,6 +30,7 @@ public class PublishRideActivity extends BaseActivity implements View.OnClickLis
         super.onCreate(savedInstanceState);
         user = new AuthController(this).currentUser();
         if (user == null) { logout(); return; }
+        if (!user.isDriver()) { finish(); return; }
         setContentView(R.layout.activity_publish_ride);
 
         from = findViewById(R.id.et_from);
@@ -57,7 +58,7 @@ public class PublishRideActivity extends BaseActivity implements View.OnClickLis
                     time.setText(String.format(Locale.US, "%02d:%02d", h, min)),
                     now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show();
         } else if (id == R.id.btn_publish) {
-            int err = new RideController(this).publish(user.getId(),
+            int err = new RideController(this).publish(user,
                     from.getText().toString(), to.getText().toString(),
                     date.getText().toString(), time.getText().toString(),
                     seats.getText().toString(), price.getText().toString());

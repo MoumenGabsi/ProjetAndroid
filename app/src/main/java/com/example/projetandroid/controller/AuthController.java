@@ -37,14 +37,15 @@ public class AuthController {
         return new Result(u, 0);
     }
 
-    public Result register(String name, String email, String phone, String password) {
+    public Result register(String name, String email, String phone, String password, String role) {
         if (name.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty())
             return new Result(null, R.string.err_fields);
         email = email.trim().toLowerCase();
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) return new Result(null, R.string.err_email);
         if (password.length() < 6) return new Result(null, R.string.err_password);
         if (userDao.findByEmail(email) != null) return new Result(null, R.string.err_email_taken);
-        User u = new User(name.trim(), email, PasswordUtil.hash(password), phone.trim(), User.ROLE_STUDENT);
+        User u = new User(name.trim(), email, PasswordUtil.hash(password), phone.trim(),
+                User.ROLE_DRIVER.equals(role) ? User.ROLE_DRIVER : User.ROLE_STUDENT); // jamais ADMIN
         u.setId(userDao.insert(u));
         session.login(u.getId());
         return new Result(u, 0);

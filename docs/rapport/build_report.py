@@ -78,7 +78,7 @@ def use_case_diagram():
             "cont": (L, 285, "Contacter le conducteur"),
             "pub": (L, 465, "Publier un trajet"), "acc": (L, 515, "Accepter / refuser"),
             "sup": (L, 565, "Supprimer son trajet")}
-    right = {"getu": (R, 85, "Gérer les étudiants"), "getr": (R, 135, "Gérer les trajets"),
+    right = {"getu": (R, 85, "Gérer les utilisateurs"), "getr": (R, 135, "Gérer les trajets"),
              "stat": (R, 185, "Consulter les statistiques"),
              "auth": (R, 320, "S'authentifier"), "insc": (R, 370, "S'inscrire"),
              "aide": (R, 420, "Consulter l'aide (PDF, vidéo)"), "lang": (R, 470, "Changer la langue")}
@@ -106,7 +106,7 @@ def use_case_diagram():
     b += text(510, 238, "«include»", size=11, italic=True, fill="#555")
     for cx, cy, lab in allu.values():
         b += uc(cx, cy, lab)
-    b += actor(*pas, "Passager") + actor(*etu, "Étudiant") + actor(*con, "Conducteur") + actor(*adm, "Administrateur")
+    b += actor(*pas, "Étudiant") + actor(*etu, "Utilisateur") + actor(*con, "Conducteur") + actor(*adm, "Administrateur")
     return svg(1000, 640, b)
 
 
@@ -152,7 +152,7 @@ def class_diagram():
     b += text(150, 535, "manipule", size=11, italic=True, fill="#555")
     # Modèles
     u, hu = cls(20, 565, 280, "User", ["-id: long", "-name: String", "-email: String", "-password: String (SHA-256)",
-                                       "-phone: String", "-role: ADMIN | STUDENT", "-blocked: boolean"], ["+isAdmin(): boolean"], stereo="Model")
+                                       "-phone: String", "-role: ADMIN | STUDENT | DRIVER", "-blocked: boolean"], ["+isAdmin(): boolean"], stereo="Model")
     r, hr = cls(360, 565, 280, "Ride", ["-id: long", "-driverId: long", "-departure, destination: String",
                                         "-date, time: String", "-seatsTotal, seatsLeft: int", "-price: double",
                                         "-remoteKey: String"], ["+getRoute(): String"], stereo="Model")
@@ -246,39 +246,42 @@ SPECS = [
           "Le système ouvre l'écran correspondant au rôle (liste des trajets ou administration)."],
          ["Champs vides ou identifiants incorrects : message d'erreur.", "Compte bloqué par l'administrateur : accès refusé."],
          "La session est enregistrée (SharedPreferences)."),
-    spec("UC2 – S'inscrire", "Étudiant (visiteur)", "Aucune.",
+    spec("UC2 – S'inscrire", "Étudiant, Conducteur (visiteur)", "Aucune.",
          ["Le visiteur ouvre « S'inscrire ».", "Il saisit nom, e-mail, téléphone et mot de passe.",
-          "Le système valide les champs et crée le compte (rôle STUDENT).", "L'étudiant est connecté automatiquement."],
+          "Il choisit son rôle : Étudiant (passager) ou Conducteur (boutons radio).",
+          "Le système valide les champs et crée le compte (rôle STUDENT ou DRIVER, jamais ADMIN).",
+          "L'utilisateur est connecté et arrive sur son écran d'accueil selon son rôle."],
          ["E-mail invalide ou déjà utilisé, mot de passe < 6 caractères : message d'erreur."],
          "Un nouvel utilisateur existe dans la table users."),
-    spec("UC3 – Publier un trajet", "Conducteur", "Le conducteur est authentifié.",
-         ["Le conducteur appuie sur « Publier un trajet ».", "Il saisit départ, destination, date, heure (sélecteurs), places et prix.",
+    spec("UC3 – Publier un trajet", "Conducteur", "Le conducteur est authentifié (rôle DRIVER).",
+         ["Le conducteur appuie sur « Publier un trajet » depuis son accueil « Mes trajets ».", "Il saisit départ, destination, date, heure (sélecteurs), places et prix.",
           "Le système valide les données et enregistre le trajet en SQLite.", "Le trajet est envoyé vers Firebase."],
-         ["Champs manquants, places hors 1–8 ou prix invalide : message d'erreur."],
+         ["Champs manquants, places hors 1–8 ou prix invalide : message d'erreur.",
+          "Utilisateur qui n'est pas conducteur : publication refusée par le contrôleur."],
          "Le trajet est visible par tous les étudiants."),
-    spec("UC4 – Réserver des places", "Passager", "Le passager est authentifié ; le trajet a des places libres.",
+    spec("UC4 – Réserver des places", "Étudiant (passager)", "L'étudiant est authentifié (rôle STUDENT) ; le trajet a des places libres.",
          ["Le passager recherche un trajet par ville et ouvre son détail (carte et itinéraire).",
           "Il choisit le nombre de places et appuie sur « Réserver ».",
           "Le système crée une réservation EN ATTENTE et décrémente les places libres.",
           "Le conducteur reçoit une notification ; le service de rappel est démarré."],
-         ["Trajet du passager lui-même, places insuffisantes ou réservation déjà existante : refus."],
+         ["Places insuffisantes ou réservation déjà existante : refus.", "Un conducteur ne voit pas le bouton « Réserver » ; le contrôleur refuse aussi."],
          "Une réservation PENDING existe ; places libres mises à jour."),
     spec("UC5 – Accepter / refuser une réservation", "Conducteur", "Une réservation existe sur un de ses trajets.",
-         ["Le conducteur ouvre son trajet (Profil > Mes trajets).", "Il touche une réservation et choisit Accepter ou Refuser.",
+         ["Le conducteur ouvre son trajet depuis son accueil « Mes trajets ».", "Il touche une réservation et choisit Accepter ou Refuser.",
           "Le système met à jour le statut (et libère les places en cas de refus).",
           "Le passager reçoit une notification."],
          ["Le conducteur peut aussi appeler ou envoyer un SMS au passager (Intents implicites)."],
          "Statut ACCEPTED ou REFUSED."),
-    spec("UC6 – Gérer les étudiants", "Administrateur", "L'administrateur est authentifié.",
-         ["L'administrateur consulte la liste des étudiants (SimpleCursorAdapter).",
-          "Il sélectionne un étudiant : bloquer/débloquer, supprimer, appeler ou envoyer un SMS.",
+    spec("UC6 – Gérer les utilisateurs", "Administrateur", "L'administrateur est authentifié.",
+         ["L'administrateur consulte la liste des étudiants et conducteurs, avec leur rôle (SimpleCursorAdapter + ViewBinder).",
+          "Il sélectionne un utilisateur : bloquer/débloquer, supprimer, appeler ou envoyer un SMS.",
           "Le système applique l'action dans la base."],
          ["Suppression : confirmation demandée ; les trajets et réservations de l'étudiant sont supprimés (ON DELETE CASCADE)."],
-         "L'étudiant bloqué ne peut plus se connecter et ses trajets sont masqués."),
+         "L'utilisateur bloqué ne peut plus se connecter et ses trajets sont masqués."),
 ]
 
 REQS = [
-    ("Au moins deux utilisateurs", "Administrateur et Étudiant (conducteur / passager)"),
+    ("Au moins deux utilisateurs", "Trois rôles : Administrateur (ADMIN), Étudiant-passager (STUDENT) qui réserve, Conducteur (DRIVER) qui publie"),
     ("Activités avec vues XML", "MainActivity, RegisterActivity, RideListActivity, RideDetailActivity, PublishRideActivity, MyBookingsActivity, AdminActivity, HelpActivity"),
     ("Activités avec vues Java", "StatsActivity et ProfileActivity (interfaces construites entièrement en code)"),
     ("Écouteurs explicites", "Classes nommées LoginClickListener et RideItemClickListener ; PublishRideActivity implements OnClickListener"),
@@ -345,25 +348,27 @@ code {{ background:#ECEFF1; padding:0 3px; border-radius:3px; font-size:9.5pt; }
 
 <h2>1. Description du sujet</h2>
 <p><b>CoVoit Étudiant</b> est une application Android native (Java) de covoiturage destinée aux étudiants.
-Un étudiant qui se rend à l'université ou dans une autre ville peut <b>publier un trajet</b> (départ, destination,
-date, heure, nombre de places, prix par place). Les autres étudiants <b>recherchent</b> un trajet par ville, consultent
+Un <b>conducteur</b> qui se rend à l'université ou dans une autre ville <b>publie un trajet</b> (départ, destination,
+date, heure, nombre de places, prix par place). Les <b>étudiants</b> (passagers) <b>recherchent</b> un trajet par ville, consultent
 son <b>itinéraire sur une carte OpenStreetMap</b>, <b>réservent</b> des places et <b>contactent le conducteur</b> par appel
 ou par SMS. Le conducteur accepte ou refuse les demandes ; chaque étape déclenche une <b>notification</b>.</p>
-<p>Un <b>administrateur</b> supervise la plateforme : il consulte et bloque/supprime les comptes étudiants, supprime les
+<p>Un <b>administrateur</b> supervise la plateforme : il consulte et bloque/supprime les comptes, supprime les
 trajets abusifs et consulte des statistiques. Les données sont stockées dans une base <b>SQLite</b> locale et les trajets
 et réservations sont <b>synchronisés entre les téléphones</b> via <b>Firebase Realtime Database</b>.
 L'application est disponible en <b>français, anglais et arabe</b> et inclut une aide (vidéo tutoriel, manuel PDF).</p>
 
 <h2>2. Acteurs</h2>
 <table><tr><th>Acteur</th><th>Description</th><th>Fonctionnalités principales</th></tr>
-<tr><td><b>Administrateur</b></td><td>Responsable de la plateforme (compte unique créé à l'installation).</td>
-<td>Gérer les étudiants (bloquer, débloquer, supprimer, contacter), gérer les trajets, consulter les statistiques.</td></tr>
-<tr><td><b>Étudiant</b></td><td>Utilisateur inscrit. Un même étudiant peut être <i>passager</i> et/ou <i>conducteur</i>.</td>
-<td>S'inscrire, s'authentifier, consulter l'aide, changer la langue, recevoir des notifications.</td></tr>
-<tr><td>↳ <b>Passager</b></td><td>Spécialisation de l'étudiant qui cherche une place.</td>
+<tr><td><b>Administrateur</b><br><code>role = ADMIN</code></td><td>Responsable de la plateforme (compte unique créé à l'installation).</td>
+<td>Gérer les étudiants et conducteurs (bloquer, débloquer, supprimer, contacter), gérer les trajets, consulter les statistiques.</td></tr>
+<tr><td><b>Étudiant</b> (passager)<br><code>role = STUDENT</code></td><td>Utilisateur inscrit qui cherche une place. Il ne peut pas publier de trajet.</td>
 <td>Rechercher un trajet, voir la carte, réserver, annuler, appeler / envoyer un SMS au conducteur.</td></tr>
-<tr><td>↳ <b>Conducteur</b></td><td>Spécialisation de l'étudiant qui propose des places.</td>
-<td>Publier un trajet, accepter / refuser les réservations, supprimer son trajet.</td></tr></table>
+<tr><td><b>Conducteur</b><br><code>role = DRIVER</code></td><td>Utilisateur inscrit qui propose des places. Il ne peut pas réserver.</td>
+<td>Publier un trajet, accepter / refuser les réservations, appeler le passager, supprimer son trajet.</td></tr></table>
+<p>Le rôle (étudiant ou conducteur) est choisi à l'inscription. Les deux spécialisent un <b>utilisateur</b> générique qui
+peut s'inscrire, s'authentifier, consulter l'aide, changer la langue et recevoir des notifications. Les règles sont
+vérifiées à deux niveaux : l'interface masque les actions interdites et les contrôleurs les refusent
+(<code>RideController.publish</code>, <code>BookingController.book</code>).</p>
 
 <h2 class="break">3. Spécification des cas d'utilisation</h2>
 <h3>3.1 Diagramme de cas d'utilisation</h3>
@@ -387,7 +392,7 @@ la base : elles appellent des <b>contrôleurs</b> qui appliquent les règles mé
 <div class="diagram">{ea_diagram()}</div>
 <h3>6.2 Modèle relationnel (SQLite)</h3>
 <ul>
-<li><b>users</b> (<u>id</u>, name, email UNIQUE, password, phone, role, blocked)</li>
+<li><b>users</b> (<u>id</u>, name, email UNIQUE, password, phone, role ∈ {ADMIN, STUDENT, DRIVER}, blocked)</li>
 <li><b>rides</b> (<u>id</u>, #driver_id → users.id, departure, destination, date, time, seats_total, seats_left, price, remote_key UNIQUE)</li>
 <li><b>bookings</b> (<u>id</u>, #ride_id → rides.id, #passenger_id → users.id, seats, status, remote_key UNIQUE)</li>
 </ul>
@@ -400,10 +405,10 @@ nœud Firebase (<code>/rides/{{key}}</code>, <code>/bookings/{{key}}</code>).</p
 
 <h2 class="break">8. Captures d'écran</h2>
 <div class="shots">
-{shot("login.png", "Connexion (layout + variante layout-land)")}
-{shot("trajets.png", "Liste et recherche des trajets")}
+{shot("login.png", "Inscription : choix du rôle Étudiant / Conducteur")}
+{shot("trajets.png", "Accueil étudiant : recherche, pas de bouton Publier")}
 {shot("detail.png", "Détail : carte OSM, itinéraire, appel / SMS")}
-{shot("admin.png", "Administration : gestion des étudiants")}
+{shot("admin.png", "Administration : utilisateurs et leur rôle")}
 {shot("stats.png", "Statistiques (vue construite en Java)")}
 {shot("aide.png", "Aide : image par densité, vidéo, audio, PDF, langues")}
 </div>

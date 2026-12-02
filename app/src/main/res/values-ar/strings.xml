@@ -32,7 +32,7 @@
     <string name="title_profile">ملفي الشخصي</string>
     <string name="title_help">المساعدة</string>
     <string name="title_admin">الإدارة</string>
-    <string name="admin_users">الطلبة</string>
+    <string name="admin_users">المستخدمون</string>
     <string name="admin_rides">الرحلات</string>
 
     <string name="ride_when">يوم %1$s على الساعة %2$s</string>
@@ -129,4 +129,9 @@
     <string name="err_already_booked">لديك حجز في هذه الرحلة</string>
     <string name="err_no_app">لا يوجد تطبيق لهذا الإجراء</string>
     <string name="err_no_video">أضف فيديو res/raw/tutorial.mp4 لتفعيل الدرس</string>
+    <string name="role_driver">سائق</string>
+    <string name="register_as">أسجّل بصفتي:</string>
+    <string name="stat_drivers">السائقون المسجلون</string>
+    <string name="err_not_driver">السائقون فقط يمكنهم نشر رحلة</string>
+    <string name="err_not_student">الطلبة فقط يمكنهم حجز رحلة</string>
 </resources>

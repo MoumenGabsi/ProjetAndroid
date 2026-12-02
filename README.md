@@ -7,8 +7,9 @@ architecture **MVC + DAO**, base de données **SQLite** locale.
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
 | Administrateur | admin@covoit.tn | admin123 |
-| Étudiant (conducteur) | ali@etudiant.tn | ali123 |
-| Étudiante | sara@etudiant.tn | sara123 |
+| Conducteur | ali@etudiant.tn | ali123 |
+| Conducteur | karim@etudiant.tn | karim123 |
+| Étudiante (passagère) | sara@etudiant.tn | sara123 |
 
 ## Architecture
 ```
@@ -24,7 +25,7 @@ util/        SessionManager, NotificationHelper, PasswordUtil
 ## Exigences du cahier des charges
 | Exigence | Où |
 |---|---|
-| ≥ 2 utilisateurs | Administrateur / Étudiant (conducteur et passager) |
+| ≥ 2 utilisateurs | 3 rôles : Administrateur, Conducteur (publie), Étudiant (réserve) |
 | Vues XML | Login, Inscription, Trajets, Détail, Publication, Réservations, Admin, Aide |
 | Vues Java | `StatsActivity`, `ProfileActivity` |
 | Écouteurs explicites | `LoginClickListener`, `RideItemClickListener`, `PublishRideActivity implements OnClickListener` |

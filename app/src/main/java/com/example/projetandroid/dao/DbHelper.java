@@ -12,7 +12,7 @@ import com.example.projetandroid.util.PasswordUtil;
  */
 public class DbHelper extends SQLiteOpenHelper {
     private static final String BASE_NOM = "covoiturage.db";
-    private static final int BASE_VERSION = 3;
+    private static final int BASE_VERSION = 4;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RIDES = "rides";
@@ -111,12 +111,13 @@ public class DbHelper extends SQLiteOpenHelper {
     /** Données de démonstration (comptes de test, voir README). */
     private void seed(SQLiteDatabase db) {
         insertUser(db, "Administrateur", "admin@covoit.tn", "admin123", "+21670000000", "ADMIN");
-        long ali = insertUser(db, "Ali Ben Ahmed", "ali@etudiant.tn", "ali123", "+21620111222", "STUDENT");
-        long sara = insertUser(db, "Sara Trabelsi", "sara@etudiant.tn", "sara123", "+21650333444", "STUDENT");
+        long ali = insertUser(db, "Ali Ben Ahmed", "ali@etudiant.tn", "ali123", "+21620111222", "DRIVER");
+        insertUser(db, "Sara Trabelsi", "sara@etudiant.tn", "sara123", "+21650333444", "STUDENT");
+        long karim = insertUser(db, "Karim Mansouri", "karim@etudiant.tn", "karim123", "+21655444555", "DRIVER");
         insertRide(db, "seed_1", ali, "Tunis", "Sousse", "2026-12-12", "08:00", 3, 15);
         insertRide(db, "seed_2", ali, "Ariana", "Campus", "2026-12-08", "07:30", 4, 3);
-        insertRide(db, "seed_3", sara, "Sfax", "Tunis", "2026-12-15", "14:00", 2, 25);
-        insertRide(db, "seed_4", sara, "Bizerte", "Tunis", "2026-12-09", "09:15", 3, 8);
+        insertRide(db, "seed_3", karim, "Sfax", "Tunis", "2026-12-15", "14:00", 2, 25);
+        insertRide(db, "seed_4", karim, "Bizerte", "Tunis", "2026-12-09", "09:15", 3, 8);
     }
 
     private long insertUser(SQLiteDatabase db, String name, String email, String pwd, String phone, String role) {

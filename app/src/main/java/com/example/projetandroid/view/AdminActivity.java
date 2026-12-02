@@ -78,8 +78,15 @@ public class AdminActivity extends BaseActivity {
         if (showUsers) {
             if (usersAdapter == null) {
                 usersAdapter = new SimpleCursorAdapter(this, R.layout.item_user, admin.studentsCursor(),
-                        new String[]{"name", "email", "phone", "state"},
-                        new int[]{R.id.tv_name, R.id.tv_email, R.id.tv_phone, R.id.tv_state}, 0);
+                        new String[]{"name", "email", "phone", "state", "role"},
+                        new int[]{R.id.tv_name, R.id.tv_email, R.id.tv_phone, R.id.tv_state, R.id.tv_role}, 0);
+                // Traduit le code du rôle (STUDENT / DRIVER) en libellé localisé
+                usersAdapter.setViewBinder((view, cursor, col) -> {
+                    if (view.getId() != R.id.tv_role) return false;
+                    boolean driver = User.ROLE_DRIVER.equals(cursor.getString(col));
+                    ((android.widget.TextView) view).setText(driver ? R.string.role_driver : R.string.role_student);
+                    return true;
+                });
             } else {
                 usersAdapter.changeCursor(admin.studentsCursor());
             }

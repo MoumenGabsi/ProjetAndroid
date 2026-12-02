@@ -35,7 +35,7 @@
     <string name="title_profile">Mon profil</string>
     <string name="title_help">Aide</string>
     <string name="title_admin">Administration</string>
-    <string name="admin_users">Étudiants</string>
+    <string name="admin_users">Utilisateurs</string>
     <string name="admin_rides">Trajets</string>
 
     <!-- Trajets / réservations -->
@@ -87,7 +87,7 @@
     <!-- Profil / stats -->
     <string name="role_admin">Administrateur</string>
     <string name="role_student">Étudiant</string>
-    <string name="stat_students">Étudiants inscrits</string>
+    <string name="stat_students">Étudiants (passagers) inscrits</string>
     <string name="stat_rides">Trajets publiés</string>
     <string name="stat_pending">Réservations en attente</string>
     <string name="stat_accepted">Réservations acceptées</string>
@@ -132,4 +132,9 @@
     <string name="err_already_booked">Vous avez déjà une réservation sur ce trajet</string>
     <string name="err_no_app">Aucune application disponible pour cette action</string>
     <string name="err_no_video">Ajoutez une vidéo res/raw/tutorial.mp4 pour activer le tutoriel</string>
+    <string name="role_driver">Conducteur</string>
+    <string name="register_as">Je m\'inscris en tant que :</string>
+    <string name="stat_drivers">Conducteurs inscrits</string>
+    <string name="err_not_driver">Seuls les conducteurs peuvent publier un trajet</string>
+    <string name="err_not_student">Seuls les étudiants peuvent réserver un trajet</string>
 </resources>

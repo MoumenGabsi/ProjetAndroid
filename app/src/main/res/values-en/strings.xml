@@ -32,7 +32,7 @@
     <string name="title_profile">My profile</string>
     <string name="title_help">Help</string>
     <string name="title_admin">Administration</string>
-    <string name="admin_users">Students</string>
+    <string name="admin_users">Users</string>
     <string name="admin_rides">Rides</string>
 
     <string name="ride_when">On %1$s at %2$s</string>
@@ -121,4 +121,9 @@
     <string name="err_already_booked">You already have a booking on this ride</string>
     <string name="err_no_app">No app available for this action</string>
     <string name="err_no_video">Add a video res/raw/tutorial.mp4 to enable the tutorial</string>
+    <string name="role_driver">Driver</string>
+    <string name="register_as">I am signing up as:</string>
+    <string name="stat_drivers">Registered drivers</string>
+    <string name="err_not_driver">Only drivers can offer a ride</string>
+    <string name="err_not_student">Only students can book a ride</string>
 </resources>

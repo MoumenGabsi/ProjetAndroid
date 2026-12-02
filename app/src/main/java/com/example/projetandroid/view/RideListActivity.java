@@ -66,6 +66,10 @@ public class RideListActivity extends BaseActivity {
         findViewById(R.id.btn_my_bookings).setOnClickListener(v ->
                 startActivity(new Intent(this, MyBookingsActivity.class)));
 
+        // Conducteur : accueil = ses trajets + « Publier ». Étudiant : recherche + « Mes réservations ».
+        if (user.isDriver()) mine = true;
+        setTitle(mine ? R.string.title_my_rides : R.string.title_rides);
+        if (!user.isDriver()) findViewById(R.id.btn_publish).setVisibility(android.view.View.GONE);
         if (mine) {
             search.setVisibility(android.view.View.GONE);
             findViewById(R.id.btn_my_bookings).setVisibility(android.view.View.GONE);

@@ -34,10 +34,10 @@ public class AdminController {
         if (u != null && !u.isAdmin()) userDao.delete(id);
     }
 
-    /** Statistiques : [étudiants, trajets, en attente, acceptées, refusées, annulées]. */
+    /** Statistiques : [étudiants, conducteurs, trajets, en attente, acceptées, refusées, annulées]. */
     public int[] stats() {
         return new int[]{
-                userDao.countStudents(), rideDao.count(),
+                userDao.countByRole(User.ROLE_STUDENT), userDao.countByRole(User.ROLE_DRIVER), rideDao.count(),
                 bookingDao.countByStatus(Booking.PENDING), bookingDao.countByStatus(Booking.ACCEPTED),
                 bookingDao.countByStatus(Booking.REFUSED), bookingDao.countByStatus(Booking.CANCELLED)};
     }

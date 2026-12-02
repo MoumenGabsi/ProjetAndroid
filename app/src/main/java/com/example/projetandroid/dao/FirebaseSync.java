@@ -98,7 +98,7 @@ public final class FirebaseSync {
                 String email = s.child("driverEmail").getValue(String.class);
                 if (email == null) continue;
                 long driverId = ensureUser(userDao, email, s.child("driverName").getValue(String.class),
-                        s.child("driverPhone").getValue(String.class));
+                        s.child("driverPhone").getValue(String.class), User.ROLE_DRIVER);
                 Integer total = s.child("seatsTotal").getValue(Integer.class);
                 Double price = s.child("price").getValue(Double.class);
                 Ride r = new Ride(driverId, s.child("departure").getValue(String.class),
@@ -173,7 +173,7 @@ public final class FirebaseSync {
             if (local == null) {
                 long passengerId = ensureUser(userDao, email,
                         s.child("passengerName").getValue(String.class),
-                        s.child("passengerPhone").getValue(String.class));
+                        s.child("passengerPhone").getValue(String.class), User.ROLE_STUDENT);
                 Integer seats = s.child("seats").getValue(Integer.class);
                 Booking b = new Booking(ride.getId(), passengerId, seats == null ? 1 : seats);
                 b.setStatus(status);
@@ -208,10 +208,10 @@ public final class FirebaseSync {
     }
 
     /** Retourne l'id local de l'utilisateur, en créant un profil public s'il vient d'un autre téléphone. */
-    private static long ensureUser(UserDao userDao, String email, String name, String phone) {
+    private static long ensureUser(UserDao userDao, String email, String name, String phone, String role) {
         User u = userDao.findByEmail(email);
         if (u != null) return u.getId();
         return userDao.insert(new User(name, email,
-                PasswordUtil.hash(UUID.randomUUID().toString()), phone, User.ROLE_STUDENT));
+                PasswordUtil.hash(UUID.randomUUID().toString()), phone, role));
     }
 }

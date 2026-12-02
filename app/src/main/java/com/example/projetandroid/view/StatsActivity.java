@@ -42,13 +42,14 @@ public class StatsActivity extends BaseActivity {
         title.setTextColor(ContextCompat.getColor(this, R.color.primary));
         root.addView(title);
 
-        int totalBookings = s[2] + s[3] + s[4] + s[5];
+        int totalBookings = s[3] + s[4] + s[5] + s[6];
         addRow(root, getString(R.string.stat_students), s[0], 0);
-        addRow(root, getString(R.string.stat_rides), s[1], 0);
-        addRow(root, getString(R.string.stat_pending), s[2], totalBookings);
-        addRow(root, getString(R.string.stat_accepted), s[3], totalBookings);
-        addRow(root, getString(R.string.stat_refused), s[4], totalBookings);
-        addRow(root, getString(R.string.stat_cancelled), s[5], totalBookings);
+        addRow(root, getString(R.string.stat_drivers), s[1], 0);
+        addRow(root, getString(R.string.stat_rides), s[2], 0);
+        addRow(root, getString(R.string.stat_pending), s[3], totalBookings);
+        addRow(root, getString(R.string.stat_accepted), s[4], totalBookings);
+        addRow(root, getString(R.string.stat_refused), s[5], totalBookings);
+        addRow(root, getString(R.string.stat_cancelled), s[6], totalBookings);
 
         setContentView(scroll);
     }

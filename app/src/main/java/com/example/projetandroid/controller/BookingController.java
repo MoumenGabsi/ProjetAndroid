@@ -8,6 +8,7 @@ import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.dao.RideDao;
 import com.example.projetandroid.model.Booking;
 import com.example.projetandroid.model.Ride;
+import com.example.projetandroid.model.User;
 
 import java.util.List;
 import java.util.UUID;
@@ -23,7 +24,9 @@ public class BookingController {
     }
 
     /** @return 0 si OK, sinon l'id du message d'erreur. */
-    public int book(Ride ride, long passengerId, int seats) {
+    public int book(Ride ride, User passenger, int seats) {
+        if (!passenger.isStudent()) return R.string.err_not_student; // seuls les étudiants réservent
+        long passengerId = passenger.getId();
         if (ride.getDriverId() == passengerId) return R.string.err_own_ride;
         if (seats < 1 || seats > ride.getSeatsLeft()) return R.string.err_no_seats;
         if (bookingDao.hasActiveBooking(ride.getId(), passengerId)) return R.string.err_already_booked;

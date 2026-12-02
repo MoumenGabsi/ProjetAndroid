@@ -40,8 +40,8 @@ public class UserDao {
     /** Curseur avec alias _id, utilisable directement par un SimpleCursorAdapter (chapitre 6). */
     public Cursor getAllStudentsCursor() {
         return db.rawQuery("SELECT " + U_ID + " AS _id, " + U_NAME + ", " + U_EMAIL + ", " + U_PHONE
-                + ", CASE " + U_BLOCKED + " WHEN 1 THEN '⛔' ELSE '✅' END AS state FROM " + TABLE_USERS
-                + " WHERE " + U_ROLE + " = ? ORDER BY " + U_NAME, new String[]{User.ROLE_STUDENT});
+                + ", " + U_ROLE + ", CASE " + U_BLOCKED + " WHEN 1 THEN '⛔' ELSE '✅' END AS state FROM " + TABLE_USERS
+                + " WHERE " + U_ROLE + " != ? ORDER BY " + U_ROLE + ", " + U_NAME, new String[]{User.ROLE_ADMIN});
     }
 
     public int setBlocked(long id, boolean blocked) {
@@ -54,9 +54,9 @@ public class UserDao {
         return db.delete(TABLE_USERS, U_ID + " = ?", new String[]{String.valueOf(id)});
     }
 
-    public int countStudents() {
+    public int countByRole(String role) {
         try (Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_USERS + " WHERE " + U_ROLE + " = ?",
-                new String[]{User.ROLE_STUDENT})) {
+                new String[]{role})) {
             c.moveToFirst();
             return c.getInt(0);
         }
