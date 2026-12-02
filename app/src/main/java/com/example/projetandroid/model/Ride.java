@@ -11,8 +11,10 @@ public class Ride {
     private int seatsTotal;
     private int seatsLeft;
     private double price;
+    private String remoteKey; // clé Firebase
     // Champs issus d'une jointure (non stockés dans la table rides)
     private String driverName;
+    private String driverEmail;
     private String driverPhone;
 
     public Ride() { }
@@ -42,6 +44,10 @@ public class Ride {
     public void setSeatsLeft(int seatsLeft) { this.seatsLeft = seatsLeft; }
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
+    public String getRemoteKey() { return remoteKey; }
+    public void setRemoteKey(String remoteKey) { this.remoteKey = remoteKey; }
+    public String getDriverEmail() { return driverEmail; }
+    public void setDriverEmail(String driverEmail) { this.driverEmail = driverEmail; }
     public String getDriverName() { return driverName; }
     public void setDriverName(String driverName) { this.driverName = driverName; }
     public String getDriverPhone() { return driverPhone; }

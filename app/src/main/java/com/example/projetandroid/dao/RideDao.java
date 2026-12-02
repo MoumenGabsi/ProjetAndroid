@@ -15,7 +15,7 @@ import java.util.List;
 /** DAO : opérations SQLite sur la table rides. */
 public class RideDao {
     private static final String SELECT_JOIN = "SELECT r.*, u." + U_NAME + " AS driver_name, u." + U_PHONE
-            + " AS driver_phone FROM " + TABLE_RIDES + " r JOIN " + TABLE_USERS + " u ON r." + R_DRIVER + " = u." + U_ID;
+            + " AS driver_phone, u." + U_EMAIL + " AS driver_email FROM " + TABLE_RIDES + " r JOIN " + TABLE_USERS + " u ON r." + R_DRIVER + " = u." + U_ID;
 
     private final SQLiteDatabase db;
 
@@ -28,6 +28,7 @@ public class RideDao {
         v.put(R_DRIVER, r.getDriverId()); v.put(R_DEPARTURE, r.getDeparture());
         v.put(R_DESTINATION, r.getDestination()); v.put(R_DATE, r.getDate()); v.put(R_TIME, r.getTime());
         v.put(R_SEATS_TOTAL, r.getSeatsTotal()); v.put(R_SEATS_LEFT, r.getSeatsLeft()); v.put(R_PRICE, r.getPrice());
+        v.put(R_REMOTE_KEY, r.getRemoteKey());
         return db.insert(TABLE_RIDES, null, v);
     }
 
@@ -49,6 +50,11 @@ public class RideDao {
 
     public Ride findById(long id) {
         List<Ride> l = list(SELECT_JOIN + " WHERE r." + R_ID + " = ?", new String[]{String.valueOf(id)});
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    public Ride findByRemoteKey(String key) {
+        List<Ride> l = list(SELECT_JOIN + " WHERE r." + R_REMOTE_KEY + " = ?", new String[]{key});
         return l.isEmpty() ? null : l.get(0);
     }
 
@@ -85,6 +91,8 @@ public class RideDao {
                 r.setPrice(c.getDouble(c.getColumnIndexOrThrow(R_PRICE)));
                 r.setDriverName(c.getString(c.getColumnIndexOrThrow("driver_name")));
                 r.setDriverPhone(c.getString(c.getColumnIndexOrThrow("driver_phone")));
+                r.setDriverEmail(c.getString(c.getColumnIndexOrThrow("driver_email")));
+                r.setRemoteKey(c.getString(c.getColumnIndexOrThrow(R_REMOTE_KEY)));
                 result.add(r);
             }
         }

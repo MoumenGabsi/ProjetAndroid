@@ -4,6 +4,7 @@ import android.content.Context;
 
 import com.example.projetandroid.R;
 import com.example.projetandroid.dao.BookingDao;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.dao.RideDao;
 import com.example.projetandroid.model.Booking;
 import com.example.projetandroid.model.Ride;
@@ -28,6 +29,7 @@ public class BookingController {
         bookingDao.insert(new Booking(ride.getId(), passengerId, seats));
         // Les places sont bloquées dès la demande, puis libérées en cas de refus/annulation.
         rideDao.updateSeatsLeft(ride.getId(), ride.getSeatsLeft() - seats);
+        FirebaseSync.updateSeats(ride.getRemoteKey(), ride.getSeatsLeft() - seats);
         return 0;
     }
 
@@ -43,7 +45,10 @@ public class BookingController {
         if (Booking.REFUSED.equals(b.getStatus()) || Booking.CANCELLED.equals(b.getStatus())) return;
         bookingDao.updateStatus(b.getId(), status);
         Ride r = rideDao.findById(b.getRideId());
-        if (r != null) rideDao.updateSeatsLeft(r.getId(), r.getSeatsLeft() + b.getSeats());
+        if (r != null) {
+            rideDao.updateSeatsLeft(r.getId(), r.getSeatsLeft() + b.getSeats());
+            FirebaseSync.updateSeats(r.getRemoteKey(), r.getSeatsLeft() + b.getSeats());
+        }
     }
 
     public List<Booking> forRide(long rideId) { return bookingDao.findByRide(rideId); }

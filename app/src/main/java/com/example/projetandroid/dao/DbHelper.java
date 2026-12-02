@@ -12,7 +12,7 @@ import com.example.projetandroid.util.PasswordUtil;
  */
 public class DbHelper extends SQLiteOpenHelper {
     private static final String BASE_NOM = "covoiturage.db";
-    private static final int BASE_VERSION = 1;
+    private static final int BASE_VERSION = 2;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RIDES = "rides";
@@ -37,6 +37,7 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String R_SEATS_TOTAL = "seats_total";
     public static final String R_SEATS_LEFT = "seats_left";
     public static final String R_PRICE = "price";
+    public static final String R_REMOTE_KEY = "remote_key";
 
     // Colonnes bookings
     public static final String B_ID = "id";
@@ -63,7 +64,8 @@ public class DbHelper extends SQLiteOpenHelper {
             + R_TIME + " TEXT NOT NULL, "
             + R_SEATS_TOTAL + " INTEGER NOT NULL, "
             + R_SEATS_LEFT + " INTEGER NOT NULL, "
-            + R_PRICE + " REAL NOT NULL);";
+            + R_PRICE + " REAL NOT NULL, "
+            + R_REMOTE_KEY + " TEXT UNIQUE);";
 
     private static final String CREATE_BOOKINGS = "CREATE TABLE " + TABLE_BOOKINGS + " ("
             + B_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -109,10 +111,10 @@ public class DbHelper extends SQLiteOpenHelper {
         insertUser(db, "Administrateur", "admin@covoit.tn", "admin123", "+21670000000", "ADMIN");
         long ali = insertUser(db, "Ali Ben Ahmed", "ali@etudiant.tn", "ali123", "+21620111222", "STUDENT");
         long sara = insertUser(db, "Sara Trabelsi", "sara@etudiant.tn", "sara123", "+21650333444", "STUDENT");
-        insertRide(db, ali, "Tunis", "Sousse", "2026-12-12", "08:00", 3, 15);
-        insertRide(db, ali, "Ariana", "Campus", "2026-12-08", "07:30", 4, 3);
-        insertRide(db, sara, "Sfax", "Tunis", "2026-12-15", "14:00", 2, 25);
-        insertRide(db, sara, "Bizerte", "Tunis", "2026-12-09", "09:15", 3, 8);
+        insertRide(db, "seed_1", ali, "Tunis", "Sousse", "2026-12-12", "08:00", 3, 15);
+        insertRide(db, "seed_2", ali, "Ariana", "Campus", "2026-12-08", "07:30", 4, 3);
+        insertRide(db, "seed_3", sara, "Sfax", "Tunis", "2026-12-15", "14:00", 2, 25);
+        insertRide(db, "seed_4", sara, "Bizerte", "Tunis", "2026-12-09", "09:15", 3, 8);
     }
 
     private long insertUser(SQLiteDatabase db, String name, String email, String pwd, String phone, String role) {
@@ -122,11 +124,11 @@ public class DbHelper extends SQLiteOpenHelper {
         return db.insert(TABLE_USERS, null, v);
     }
 
-    private void insertRide(SQLiteDatabase db, long driver, String from, String to, String date, String time, int seats, double price) {
+    private void insertRide(SQLiteDatabase db, String key, long driver, String from, String to, String date, String time, int seats, double price) {
         ContentValues v = new ContentValues();
         v.put(R_DRIVER, driver); v.put(R_DEPARTURE, from); v.put(R_DESTINATION, to);
         v.put(R_DATE, date); v.put(R_TIME, time); v.put(R_SEATS_TOTAL, seats);
-        v.put(R_SEATS_LEFT, seats); v.put(R_PRICE, price);
+        v.put(R_SEATS_LEFT, seats); v.put(R_PRICE, price); v.put(R_REMOTE_KEY, key);
         db.insert(TABLE_RIDES, null, v);
     }
 }

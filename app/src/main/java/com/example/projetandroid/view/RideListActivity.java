@@ -14,6 +14,7 @@ import androidx.core.app.ActivityCompat;
 import com.example.projetandroid.R;
 import com.example.projetandroid.controller.AuthController;
 import com.example.projetandroid.controller.RideController;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.listener.RideItemClickListener;
 import com.example.projetandroid.model.Ride;
 import com.example.projetandroid.model.User;
@@ -78,7 +79,11 @@ public class RideListActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (rideController != null) refresh();
+        if (rideController != null) {
+            refresh();
+            // Récupère les trajets publiés depuis d'autres téléphones
+            FirebaseSync.pull(this, this::refresh);
+        }
     }
 
     private void refresh() {

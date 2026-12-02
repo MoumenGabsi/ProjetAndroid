@@ -18,6 +18,7 @@ import com.example.projetandroid.R;
 import com.example.projetandroid.controller.AdminController;
 import com.example.projetandroid.controller.AuthController;
 import com.example.projetandroid.controller.RideController;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.model.Ride;
 import com.example.projetandroid.model.User;
 
@@ -66,7 +67,10 @@ public class AdminActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (admin != null) refresh();
+        if (admin != null) {
+            refresh();
+            FirebaseSync.pull(this, this::refresh);
+        }
     }
 
     private void refresh() {

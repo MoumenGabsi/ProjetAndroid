@@ -3,10 +3,12 @@ package com.example.projetandroid.controller;
 import android.content.Context;
 
 import com.example.projetandroid.R;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.dao.RideDao;
 import com.example.projetandroid.model.Ride;
 
 import java.util.List;
+import java.util.UUID;
 
 /** Contrôleur : publication, recherche et suppression de trajets. */
 public class RideController {
@@ -27,7 +29,11 @@ public class RideController {
             return R.string.err_number;
         }
         if (nb < 1 || nb > 8 || p < 0) return R.string.err_number;
-        rideDao.insert(new Ride(driverId, from.trim(), to.trim(), date, time, nb, p));
+        Ride ride = new Ride(driverId, from.trim(), to.trim(), date, time, nb, p);
+        ride.setRemoteKey(UUID.randomUUID().toString());
+        rideDao.insert(ride);
+        // Synchronisation distante (Firebase)
+        FirebaseSync.pushRide(rideDao.findByRemoteKey(ride.getRemoteKey()));
         return 0;
     }
 
@@ -35,6 +41,10 @@ public class RideController {
     public List<Ride> myRides(long driverId) { return rideDao.findByDriver(driverId); }
     public List<Ride> all() { return rideDao.findAll(); }
     public Ride get(long id) { return rideDao.findById(id); }
-    public void delete(long id) { rideDao.delete(id); }
+    public void delete(long id) {
+        Ride r = rideDao.findById(id);
+        rideDao.delete(id);
+        if (r != null) FirebaseSync.deleteRide(r.getRemoteKey());
+    }
     public int count() { return rideDao.count(); }
 }
