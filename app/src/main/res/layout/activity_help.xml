@@ -9,6 +9,16 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
+        <!-- Image bitmap déclinée par densité : drawable-mdpi / hdpi / xhdpi / xxhdpi -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/banner" />
+
         <TextView
             style="@style/Title"
             android:layout_width="wrap_content"
@@ -23,7 +33,8 @@
 
         <VideoView
             android:id="@+id/video"
-            android:layout_width="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="wrap_content"
             android:layout_height="200dp" />
 
         <Button
