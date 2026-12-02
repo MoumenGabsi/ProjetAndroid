@@ -108,6 +108,8 @@
     <string name="notif_new_booking_text">%1$s souhaite réserver votre trajet %2$s.</string>
     <string name="notif_accepted_title">Réservation acceptée</string>
     <string name="notif_accepted_text">Votre place pour %1$s est confirmée.</string>
+    <string name="notif_refused_title">Réservation refusée</string>
+    <string name="notif_refused_text">Votre demande pour %1$s a été refusée.</string>
     <string name="notif_reminder_title">Rappel de trajet</string>
     <string name="notif_reminder_text">N\'oubliez pas votre trajet %1$s (%2$s).</string>
 

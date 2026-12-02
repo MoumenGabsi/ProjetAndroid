@@ -26,6 +26,7 @@ import com.example.projetandroid.model.Booking;
 import com.example.projetandroid.model.Ride;
 import com.example.projetandroid.model.User;
 import com.example.projetandroid.service.RideReminderService;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.util.GeoService;
 import com.example.projetandroid.util.NotificationHelper;
 
@@ -97,7 +98,10 @@ public class RideDetailActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         if (map != null) map.onResume();
-        if (rideController != null) load();
+        if (rideController != null) {
+            load();
+            FirebaseSync.pull(this, () -> { if (!isFinishing()) load(); });
+        }
     }
 
     @Override

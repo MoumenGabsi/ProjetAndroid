@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.example.projetandroid.R;
 import com.example.projetandroid.controller.AuthController;
 import com.example.projetandroid.controller.BookingController;
+import com.example.projetandroid.dao.FirebaseSync;
 import com.example.projetandroid.model.Booking;
 import com.example.projetandroid.model.User;
 
@@ -50,7 +51,10 @@ public class MyBookingsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (controller != null) refresh();
+        if (controller != null) {
+            refresh();
+            FirebaseSync.pull(this, this::refresh);
+        }
     }
 
     private void refresh() {

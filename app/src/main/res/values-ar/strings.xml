@@ -107,6 +107,8 @@
     <string name="notif_new_booking_text">%1$s يريد حجز رحلتك %2$s.</string>
     <string name="notif_accepted_title">تم قبول الحجز</string>
     <string name="notif_accepted_text">تم تأكيد مقعدك في %1$s.</string>
+    <string name="notif_refused_title">تم رفض الحجز</string>
+    <string name="notif_refused_text">تم رفض طلبك للرحلة %1$s.</string>
     <string name="notif_reminder_title">تذكير بالرحلة</string>
     <string name="notif_reminder_text">لا تنس رحلتك %1$s (%2$s).</string>
 

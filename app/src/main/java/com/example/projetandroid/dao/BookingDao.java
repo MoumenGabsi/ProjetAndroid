@@ -14,7 +14,7 @@ import java.util.List;
 
 /** DAO : opérations SQLite sur la table bookings. */
 public class BookingDao {
-    private static final String SELECT_JOIN = "SELECT b.*, u." + U_NAME + " AS p_name, u." + U_PHONE + " AS p_phone, "
+    private static final String SELECT_JOIN = "SELECT b.*, u." + U_NAME + " AS p_name, u." + U_PHONE + " AS p_phone, u." + U_EMAIL + " AS p_email, r." + R_REMOTE_KEY + " AS r_key, "
             + "r." + R_DEPARTURE + " || ' → ' || r." + R_DESTINATION + " AS route, r." + R_DATE + " AS r_date, "
             + "r." + R_DRIVER + " AS r_driver"
             + " FROM " + TABLE_BOOKINGS + " b"
@@ -31,6 +31,7 @@ public class BookingDao {
         ContentValues v = new ContentValues();
         v.put(B_RIDE, b.getRideId()); v.put(B_PASSENGER, b.getPassengerId());
         v.put(B_SEATS, b.getSeats()); v.put(B_STATUS, b.getStatus());
+        v.put(B_REMOTE_KEY, b.getRemoteKey());
         return db.insert(TABLE_BOOKINGS, null, v);
     }
 
@@ -38,6 +39,15 @@ public class BookingDao {
         ContentValues v = new ContentValues();
         v.put(B_STATUS, status);
         return db.update(TABLE_BOOKINGS, v, B_ID + " = ?", new String[]{String.valueOf(id)});
+    }
+
+    public Booking findByRemoteKey(String key) {
+        List<Booking> l = list(SELECT_JOIN + " WHERE b." + B_REMOTE_KEY + " = ?", new String[]{key});
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    public List<Booking> findAll() {
+        return list(SELECT_JOIN, null);
     }
 
     public List<Booking> findByRide(long rideId) {
@@ -81,6 +91,9 @@ public class BookingDao {
                 b.setRideRoute(c.getString(c.getColumnIndexOrThrow("route")));
                 b.setRideDate(c.getString(c.getColumnIndexOrThrow("r_date")));
                 b.setDriverId(c.getLong(c.getColumnIndexOrThrow("r_driver")));
+                b.setPassengerEmail(c.getString(c.getColumnIndexOrThrow("p_email")));
+                b.setRideRemoteKey(c.getString(c.getColumnIndexOrThrow("r_key")));
+                b.setRemoteKey(c.getString(c.getColumnIndexOrThrow(B_REMOTE_KEY)));
                 result.add(b);
             }
         }

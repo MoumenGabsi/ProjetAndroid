@@ -99,6 +99,8 @@
     <string name="notif_new_booking_text">%1$s wants to book your ride %2$s.</string>
     <string name="notif_accepted_title">Booking accepted</string>
     <string name="notif_accepted_text">Your seat for %1$s is confirmed.</string>
+    <string name="notif_refused_title">Booking refused</string>
+    <string name="notif_refused_text">Your request for %1$s was refused.</string>
     <string name="notif_reminder_title">Ride reminder</string>
     <string name="notif_reminder_text">Don\'t forget your ride %1$s (%2$s).</string>
 

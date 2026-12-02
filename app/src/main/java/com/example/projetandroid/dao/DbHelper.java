@@ -12,7 +12,7 @@ import com.example.projetandroid.util.PasswordUtil;
  */
 public class DbHelper extends SQLiteOpenHelper {
     private static final String BASE_NOM = "covoiturage.db";
-    private static final int BASE_VERSION = 2;
+    private static final int BASE_VERSION = 3;
 
     public static final String TABLE_USERS = "users";
     public static final String TABLE_RIDES = "rides";
@@ -45,6 +45,7 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String B_PASSENGER = "passenger_id";
     public static final String B_SEATS = "seats";
     public static final String B_STATUS = "status";
+    public static final String B_REMOTE_KEY = "remote_key";
 
     private static final String CREATE_USERS = "CREATE TABLE " + TABLE_USERS + " ("
             + U_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -72,7 +73,8 @@ public class DbHelper extends SQLiteOpenHelper {
             + B_RIDE + " INTEGER NOT NULL REFERENCES " + TABLE_RIDES + "(" + R_ID + ") ON DELETE CASCADE, "
             + B_PASSENGER + " INTEGER NOT NULL REFERENCES " + TABLE_USERS + "(" + U_ID + ") ON DELETE CASCADE, "
             + B_SEATS + " INTEGER NOT NULL, "
-            + B_STATUS + " TEXT NOT NULL);";
+            + B_STATUS + " TEXT NOT NULL, "
+            + B_REMOTE_KEY + " TEXT UNIQUE);";
 
     private static DbHelper instance;
 
