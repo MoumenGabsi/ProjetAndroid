@@ -46,6 +46,8 @@ public abstract class BaseActivity extends AppCompatActivity {
                 new ContextThemeWrapper(this, com.google.android.material.R.style.ThemeOverlay_Material3_Dark_ActionBar));
         toolbar.setBackgroundColor(ContextCompat.getColor(this, R.color.primary));
         toolbar.setTitleTextColor(Color.WHITE);
+        // Menu déroulant (⋮) : thème normal de l'app pour un texte lisible (clair / sombre)
+        toolbar.setPopupTheme(R.style.Theme_ProjetAndroid);
         root.addView(toolbar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
