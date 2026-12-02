@@ -37,3 +37,6 @@ util/        SessionManager, NotificationHelper, PasswordUtil
 | Service | `RideReminderService` (rappel 15 s après réservation, pour la démo) |
 | Base de données | SQLite locale (`users`, `rides`, `bookings`) + synchronisation Firebase Realtime Database (`FirebaseSync`) |
 | Carte | OpenStreetMap (osmdroid) + itinéraire routier OSRM dans le détail du trajet |
+
+## Rapport
+`docs/rapport/Rapport_CoVoit_Etudiant.pdf` — régénérer avec `python docs/rapport/build_report.py` puis imprimer `rapport.html` en PDF.
