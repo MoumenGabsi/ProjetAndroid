@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">تنقل الطلبة</string>
+    <string name="login_subtitle">مشاركة السيارات بين الطلبة</string>
+    <string name="welcome">مرحبا %1$s!</string>
+
+    <string name="hint_email">البريد الإلكتروني</string>
+    <string name="hint_password">كلمة المرور</string>
+    <string name="hint_name">الاسم الكامل</string>
+    <string name="hint_phone">الهاتف</string>
+    <string name="hint_search">ابحث عن مدينة…</string>
+    <string name="hint_from">مدينة الانطلاق</string>
+    <string name="hint_to">الوجهة</string>
+    <string name="hint_date">التاريخ (اضغط للاختيار)</string>
+    <string name="hint_time">الساعة (اضغط للاختيار)</string>
+    <string name="hint_seats">عدد المقاعد (1–8)</string>
+    <string name="hint_price">سعر المقعد (د.ت)</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="btn_register">إنشاء حسابي</string>
+    <string name="btn_publish">نشر رحلة</string>
+    <string name="btn_stats">إحصائيات</string>
+    <string name="link_register">ليس لديك حساب؟ سجّل الآن</string>
+    <string name="link_help">المساعدة ودليل الاستخدام</string>
+    <string name="label_seats">المقاعد:</string>
+
+    <string name="title_register">التسجيل</string>
+    <string name="title_rides">الرحلات المتاحة</string>
+    <string name="title_my_rides">رحلاتي</string>
+    <string name="title_my_bookings">حجوزاتي</string>
+    <string name="title_publish">رحلة جديدة</string>
+    <string name="title_detail">تفاصيل الرحلة</string>
+    <string name="title_stats">الإحصائيات</string>
+    <string name="title_profile">ملفي الشخصي</string>
+    <string name="title_help">المساعدة</string>
+    <string name="title_admin">الإدارة</string>
+    <string name="admin_users">الطلبة</string>
+    <string name="admin_rides">الرحلات</string>
+
+    <string name="ride_when">يوم %1$s على الساعة %2$s</string>
+    <string name="ride_driver">السائق: %1$s</string>
+    <string name="ride_published">تم نشر الرحلة!</string>
+    <string name="booking_sent">تم إرسال طلب الحجز</string>
+    <string name="bookings_title">الحجوزات الواردة</string>
+    <string name="no_bookings">لا توجد حجوزات بعد</string>
+    <string name="empty_rides">لا توجد رحلات</string>
+    <string name="empty_bookings">ليس لديك أي حجز</string>
+    <plurals name="seats_left">
+        <item quantity="zero">لا مقاعد متاحة</item>
+        <item quantity="one">مقعد واحد متاح</item>
+        <item quantity="two">مقعدان متاحان</item>
+        <item quantity="few">%d مقاعد متاحة</item>
+        <item quantity="many">%d مقعدًا متاحًا</item>
+        <item quantity="other">%d مقعد متاح</item>
+    </plurals>
+    <plurals name="seats">
+        <item quantity="zero">0 مقاعد</item>
+        <item quantity="one">مقعد واحد</item>
+        <item quantity="two">مقعدان</item>
+        <item quantity="few">%d مقاعد</item>
+        <item quantity="many">%d مقعدًا</item>
+        <item quantity="other">%d مقعد</item>
+    </plurals>
+    <string name="status_pending">قيد الانتظار</string>
+    <string name="status_accepted">مقبول</string>
+    <string name="status_refused">مرفوض</string>
+    <string name="status_cancelled">ملغى</string>
+
+    <string name="action_book">احجز</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_sms">رسالة</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_map">الخريطة</string>
+    <string name="action_accept">قبول</string>
+    <string name="action_refuse">رفض</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_block">حظر</string>
+    <string name="action_unblock">إلغاء الحظر</string>
+    <string name="action_view_ride">عرض الرحلة</string>
+    <string name="action_cancel_booking">إلغاء الحجز</string>
+    <string name="action_profile">ملفي الشخصي</string>
+    <string name="action_help">المساعدة</string>
+    <string name="action_logout">تسجيل الخروج</string>
+    <string name="confirm_delete_ride">حذف هذه الرحلة وحجوزاتها؟</string>
+    <string name="confirm_delete_user">حذف هذا المستخدم وكل بياناته؟</string>
+
+    <string name="sms_body_passenger">مرحبا، أنا مهتم برحلتك %1$s يوم %2$s (تنقل الطلبة).</string>
+    <string name="sms_body_driver">مرحبا، بخصوص حجزك في الرحلة %1$s (تنقل الطلبة).</string>
+    <string name="share_text">رحلة %1$s يوم %2$s على الساعة %3$s مع %4$s — متوفرة على تنقل الطلبة!</string>
+
+    <string name="role_admin">مدير</string>
+    <string name="role_student">طالب</string>
+    <string name="stat_students">الطلبة المسجلون</string>
+    <string name="stat_rides">الرحلات المنشورة</string>
+    <string name="stat_pending">حجوزات قيد الانتظار</string>
+    <string name="stat_accepted">حجوزات مقبولة</string>
+    <string name="stat_refused">حجوزات مرفوضة</string>
+    <string name="stat_cancelled">حجوزات ملغاة</string>
+
+    <string name="help_intro">ستجد هنا الفيديو التعليمي ودليل الاستخدام (PDF) واختيار اللغة.</string>
+    <string name="help_video">▶ فيديو تعليمي</string>
+    <string name="help_audio">🔊 تشغيل صوت الإشعار</string>
+    <string name="help_pdf">📄 دليل الاستخدام (PDF)</string>
+    <string name="help_language">لغة التطبيق</string>
+
+    <string name="notif_channel">مشاركة السيارات</string>
+    <string name="notif_channel_desc">الحجوزات وتذكيرات الرحلات</string>
+    <string name="notif_new_booking_title">حجز جديد</string>
+    <string name="notif_new_booking_text">%1$s يريد حجز رحلتك %2$s.</string>
+    <string name="notif_accepted_title">تم قبول الحجز</string>
+    <string name="notif_accepted_text">تم تأكيد مقعدك في %1$s.</string>
+    <string name="notif_reminder_title">تذكير بالرحلة</string>
+    <string name="notif_reminder_text">لا تنس رحلتك %1$s (%2$s).</string>
+
+    <string name="err_fields">يرجى ملء جميع الحقول</string>
+    <string name="err_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
+    <string name="err_blocked">تم حظر هذا الحساب من قبل المدير</string>
+    <string name="err_email">بريد إلكتروني غير صالح</string>
+    <string name="err_password">يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل</string>
+    <string name="err_email_taken">هذا البريد الإلكتروني مستعمل</string>
+    <string name="err_number">عدد المقاعد (1–8) أو السعر غير صالح</string>
+    <string name="err_own_ride">لا يمكنك حجز رحلتك الخاصة</string>
+    <string name="err_no_seats">لا توجد مقاعد كافية</string>
+    <string name="err_already_booked">لديك حجز في هذه الرحلة</string>
+    <string name="err_no_app">لا يوجد تطبيق لهذا الإجراء</string>
+    <string name="err_no_video">أضف فيديو res/raw/tutorial.mp4 لتفعيل الدرس</string>
+</resources>

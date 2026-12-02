@@ -1,0 +1,135 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1248 >>
+stream
+BT
+50 790 Td
+16 TL
+/F2 14 Tf
+(CoVoit Etudiant - Manuel d'utilisation) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(1. Presentation) Tj T*
+/F1 11 Tf
+(CoVoit Etudiant permet aux etudiants de partager leurs trajets :) Tj T*
+/F1 11 Tf
+(un conducteur publie un trajet, les passagers le reservent.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(2. Comptes de demonstration) Tj T*
+/F1 11 Tf
+(Administrateur : admin@covoit.tn / admin123) Tj T*
+/F1 11 Tf
+(Etudiant \(conducteur\) : ali@etudiant.tn / ali123) Tj T*
+/F1 11 Tf
+(Etudiante \(passagere\) : sara@etudiant.tn / sara123) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(3. Inscription et connexion) Tj T*
+/F1 11 Tf
+(- Touchez 'S'inscrire', remplissez nom, e-mail, telephone, mot de passe.) Tj T*
+/F1 11 Tf
+(- Connectez-vous ; l'application ouvre l'ecran selon votre role.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(4. Rechercher et reserver un trajet) Tj T*
+/F1 11 Tf
+(- Tapez une ville dans la barre de recherche.) Tj T*
+/F1 11 Tf
+(- Touchez un trajet, choisissez le nombre de places, puis 'Reserver'.) Tj T*
+/F1 11 Tf
+(- Boutons 'Appeler' et 'SMS' pour contacter le conducteur.) Tj T*
+/F1 11 Tf
+(- 'Partager' envoie le trajet par l'application de votre choix.) Tj T*
+/F1 11 Tf
+(- 'Carte' affiche la destination sur une carte.) Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1111 >>
+stream
+BT
+50 790 Td
+16 TL
+/F2 11 Tf
+(5. Publier un trajet \(conducteur\)) Tj T*
+/F1 11 Tf
+(- Touchez 'Publier un trajet', saisissez depart, destination,) Tj T*
+/F1 11 Tf
+(  date, heure, places et prix, puis validez.) Tj T*
+/F1 11 Tf
+(- Dans 'Mon profil > Mes trajets', ouvrez un trajet pour voir) Tj T*
+/F1 11 Tf
+(  les reservations : Accepter, Refuser, Appeler ou SMS.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(6. Mes reservations \(passager\)) Tj T*
+/F1 11 Tf
+(- Suivez le statut : En attente, Acceptee, Refusee, Annulee.) Tj T*
+/F1 11 Tf
+(- Touchez une reservation pour l'annuler.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(7. Notifications) Tj T*
+/F1 11 Tf
+(- Nouvelle reservation, reservation acceptee, rappel de trajet.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(8. Administration) Tj T*
+/F1 11 Tf
+(- Liste des etudiants : bloquer / debloquer, supprimer, contacter.) Tj T*
+/F1 11 Tf
+(- Liste des trajets : consulter ou supprimer.) Tj T*
+/F1 11 Tf
+(- Statistiques : nombre d'etudiants, trajets et reservations.) Tj T*
+/F1 11 Tf
+() Tj T*
+/F2 11 Tf
+(9. Langues) Tj T*
+/F1 11 Tf
+(- Aide > Langue : Francais, English, Arabe.) Tj T*
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000001620 00000 n 
+0000001756 00000 n 
+0000002919 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+3055
+%%EOF

@@ -1,3 +1,127 @@
 <resources>
-    <string name="app_name">Projet Android</string>
+    <!-- Langue par défaut : français -->
+    <string name="app_name">CoVoit Étudiant</string>
+    <string name="login_subtitle">Le covoiturage entre étudiants</string>
+    <string name="welcome">Bienvenue %1$s !</string>
+
+    <!-- Formulaires -->
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="hint_name">Nom complet</string>
+    <string name="hint_phone">Téléphone</string>
+    <string name="hint_search">Rechercher une ville…</string>
+    <string name="hint_from">Ville de départ</string>
+    <string name="hint_to">Destination</string>
+    <string name="hint_date">Date (toucher pour choisir)</string>
+    <string name="hint_time">Heure (toucher pour choisir)</string>
+    <string name="hint_seats">Nombre de places (1–8)</string>
+    <string name="hint_price">Prix par place (DT)</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">Créer mon compte</string>
+    <string name="btn_publish">Publier un trajet</string>
+    <string name="btn_stats">Stats</string>
+    <string name="link_register">Pas de compte ? S\'inscrire</string>
+    <string name="link_help">Aide et manuel d\'utilisation</string>
+    <string name="label_seats">Places :</string>
+
+    <!-- Titres -->
+    <string name="title_register">Inscription</string>
+    <string name="title_rides">Trajets disponibles</string>
+    <string name="title_my_rides">Mes trajets</string>
+    <string name="title_my_bookings">Mes réservations</string>
+    <string name="title_publish">Nouveau trajet</string>
+    <string name="title_detail">Détail du trajet</string>
+    <string name="title_stats">Statistiques</string>
+    <string name="title_profile">Mon profil</string>
+    <string name="title_help">Aide</string>
+    <string name="title_admin">Administration</string>
+    <string name="admin_users">Étudiants</string>
+    <string name="admin_rides">Trajets</string>
+
+    <!-- Trajets / réservations -->
+    <string name="ride_when">Le %1$s à %2$s</string>
+    <string name="ride_driver">Conducteur : %1$s</string>
+    <string name="ride_published">Trajet publié !</string>
+    <string name="booking_sent">Demande de réservation envoyée</string>
+    <string name="bookings_title">Réservations reçues</string>
+    <string name="no_bookings">Aucune réservation pour le moment</string>
+    <string name="empty_rides">Aucun trajet trouvé</string>
+    <string name="empty_bookings">Vous n\'avez aucune réservation</string>
+    <plurals name="seats_left">
+        <item quantity="one">%d place libre</item>
+        <item quantity="other">%d places libres</item>
+    </plurals>
+    <plurals name="seats">
+        <item quantity="one">%d place</item>
+        <item quantity="other">%d places</item>
+    </plurals>
+    <string name="status_pending">En attente</string>
+    <string name="status_accepted">Acceptée</string>
+    <string name="status_refused">Refusée</string>
+    <string name="status_cancelled">Annulée</string>
+
+    <!-- Actions -->
+    <string name="action_book">Réserver</string>
+    <string name="action_call">Appeler</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_share">Partager</string>
+    <string name="action_map">Carte</string>
+    <string name="action_accept">Accepter</string>
+    <string name="action_refuse">Refuser</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_block">Bloquer</string>
+    <string name="action_unblock">Débloquer</string>
+    <string name="action_view_ride">Voir le trajet</string>
+    <string name="action_cancel_booking">Annuler la réservation</string>
+    <string name="action_profile">Mon profil</string>
+    <string name="action_help">Aide</string>
+    <string name="action_logout">Se déconnecter</string>
+    <string name="confirm_delete_ride">Supprimer ce trajet et ses réservations ?</string>
+    <string name="confirm_delete_user">Supprimer cet utilisateur et toutes ses données ?</string>
+
+    <!-- Messages d'Intents implicites -->
+    <string name="sms_body_passenger">Bonjour, je suis intéressé(e) par votre trajet %1$s du %2$s (CoVoit Étudiant).</string>
+    <string name="sms_body_driver">Bonjour, concernant votre réservation pour le trajet %1$s (CoVoit Étudiant).</string>
+    <string name="share_text">Covoiturage %1$s le %2$s à %3$s avec %4$s — disponible sur CoVoit Étudiant !</string>
+
+    <!-- Profil / stats -->
+    <string name="role_admin">Administrateur</string>
+    <string name="role_student">Étudiant</string>
+    <string name="stat_students">Étudiants inscrits</string>
+    <string name="stat_rides">Trajets publiés</string>
+    <string name="stat_pending">Réservations en attente</string>
+    <string name="stat_accepted">Réservations acceptées</string>
+    <string name="stat_refused">Réservations refusées</string>
+    <string name="stat_cancelled">Réservations annulées</string>
+
+    <!-- Aide -->
+    <string name="help_intro">Retrouvez ici le tutoriel vidéo, le manuel d\'utilisation (PDF) et le choix de la langue.</string>
+    <string name="help_video">▶ Vidéo tutoriel</string>
+    <string name="help_audio">🔊 Écouter le son de notification</string>
+    <string name="help_pdf">📄 Manuel d\'utilisation (PDF)</string>
+    <string name="help_language">Langue de l\'application</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">Covoiturage</string>
+    <string name="notif_channel_desc">Réservations et rappels de trajets</string>
+    <string name="notif_new_booking_title">Nouvelle réservation</string>
+    <string name="notif_new_booking_text">%1$s souhaite réserver votre trajet %2$s.</string>
+    <string name="notif_accepted_title">Réservation acceptée</string>
+    <string name="notif_accepted_text">Votre place pour %1$s est confirmée.</string>
+    <string name="notif_reminder_title">Rappel de trajet</string>
+    <string name="notif_reminder_text">N\'oubliez pas votre trajet %1$s (%2$s).</string>
+
+    <!-- Erreurs -->
+    <string name="err_fields">Veuillez remplir tous les champs</string>
+    <string name="err_credentials">E-mail ou mot de passe incorrect</string>
+    <string name="err_blocked">Ce compte a été bloqué par l\'administrateur</string>
+    <string name="err_email">Adresse e-mail invalide</string>
+    <string name="err_password">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="err_email_taken">Cette adresse e-mail est déjà utilisée</string>
+    <string name="err_number">Nombre de places (1–8) ou prix invalide</string>
+    <string name="err_own_ride">Vous ne pouvez pas réserver votre propre trajet</string>
+    <string name="err_no_seats">Pas assez de places disponibles</string>
+    <string name="err_already_booked">Vous avez déjà une réservation sur ce trajet</string>
+    <string name="err_no_app">Aucune application disponible pour cette action</string>
+    <string name="err_no_video">Ajoutez une vidéo res/raw/tutorial.mp4 pour activer le tutoriel</string>
 </resources>

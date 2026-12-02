@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Qualificateur de taille d'écran : tablettes (largeur minimale 600dp) -->
+<resources>
+    <dimen name="screen_padding">48dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    <dimen name="text_title">30sp</dimen>
+    <dimen name="text_body">20sp</dimen>
+    <dimen name="logo_size">200dp</dimen>
+</resources>

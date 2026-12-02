@@ -1,0 +1,52 @@
+package com.example.projetandroid.controller;
+
+import android.content.Context;
+
+import com.example.projetandroid.R;
+import com.example.projetandroid.dao.BookingDao;
+import com.example.projetandroid.dao.RideDao;
+import com.example.projetandroid.model.Booking;
+import com.example.projetandroid.model.Ride;
+
+import java.util.List;
+
+/** Contrôleur : réservations (règles sur les places disponibles). */
+public class BookingController {
+    private final BookingDao bookingDao;
+    private final RideDao rideDao;
+
+    public BookingController(Context context) {
+        bookingDao = new BookingDao(context);
+        rideDao = new RideDao(context);
+    }
+
+    /** @return 0 si OK, sinon l'id du message d'erreur. */
+    public int book(Ride ride, long passengerId, int seats) {
+        if (ride.getDriverId() == passengerId) return R.string.err_own_ride;
+        if (seats < 1 || seats > ride.getSeatsLeft()) return R.string.err_no_seats;
+        if (bookingDao.hasActiveBooking(ride.getId(), passengerId)) return R.string.err_already_booked;
+        bookingDao.insert(new Booking(ride.getId(), passengerId, seats));
+        // Les places sont bloquées dès la demande, puis libérées en cas de refus/annulation.
+        rideDao.updateSeatsLeft(ride.getId(), ride.getSeatsLeft() - seats);
+        return 0;
+    }
+
+    public void accept(Booking b) {
+        if (Booking.PENDING.equals(b.getStatus())) bookingDao.updateStatus(b.getId(), Booking.ACCEPTED);
+    }
+
+    public void refuse(Booking b) { release(b, Booking.REFUSED); }
+
+    public void cancel(Booking b) { release(b, Booking.CANCELLED); }
+
+    private void release(Booking b, String status) {
+        if (Booking.REFUSED.equals(b.getStatus()) || Booking.CANCELLED.equals(b.getStatus())) return;
+        bookingDao.updateStatus(b.getId(), status);
+        Ride r = rideDao.findById(b.getRideId());
+        if (r != null) rideDao.updateSeatsLeft(r.getId(), r.getSeatsLeft() + b.getSeats());
+    }
+
+    public List<Booking> forRide(long rideId) { return bookingDao.findByRide(rideId); }
+    public List<Booking> forPassenger(long passengerId) { return bookingDao.findByPassenger(passengerId); }
+    public int countByStatus(String s) { return bookingDao.countByStatus(s); }
+}

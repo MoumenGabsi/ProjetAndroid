@@ -1,0 +1,117 @@
+<resources>
+    <string name="app_name">Student CarPool</string>
+    <string name="login_subtitle">Carpooling between students</string>
+    <string name="welcome">Welcome %1$s!</string>
+
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_phone">Phone</string>
+    <string name="hint_search">Search a city…</string>
+    <string name="hint_from">Departure city</string>
+    <string name="hint_to">Destination</string>
+    <string name="hint_date">Date (tap to pick)</string>
+    <string name="hint_time">Time (tap to pick)</string>
+    <string name="hint_seats">Number of seats (1–8)</string>
+    <string name="hint_price">Price per seat (TND)</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_register">Create my account</string>
+    <string name="btn_publish">Offer a ride</string>
+    <string name="btn_stats">Stats</string>
+    <string name="link_register">No account? Sign up</string>
+    <string name="link_help">Help and user manual</string>
+    <string name="label_seats">Seats:</string>
+
+    <string name="title_register">Sign up</string>
+    <string name="title_rides">Available rides</string>
+    <string name="title_my_rides">My rides</string>
+    <string name="title_my_bookings">My bookings</string>
+    <string name="title_publish">New ride</string>
+    <string name="title_detail">Ride details</string>
+    <string name="title_stats">Statistics</string>
+    <string name="title_profile">My profile</string>
+    <string name="title_help">Help</string>
+    <string name="title_admin">Administration</string>
+    <string name="admin_users">Students</string>
+    <string name="admin_rides">Rides</string>
+
+    <string name="ride_when">On %1$s at %2$s</string>
+    <string name="ride_driver">Driver: %1$s</string>
+    <string name="ride_published">Ride published!</string>
+    <string name="booking_sent">Booking request sent</string>
+    <string name="bookings_title">Received bookings</string>
+    <string name="no_bookings">No bookings yet</string>
+    <string name="empty_rides">No rides found</string>
+    <string name="empty_bookings">You have no bookings</string>
+    <plurals name="seats_left">
+        <item quantity="one">%d seat left</item>
+        <item quantity="other">%d seats left</item>
+    </plurals>
+    <plurals name="seats">
+        <item quantity="one">%d seat</item>
+        <item quantity="other">%d seats</item>
+    </plurals>
+    <string name="status_pending">Pending</string>
+    <string name="status_accepted">Accepted</string>
+    <string name="status_refused">Refused</string>
+    <string name="status_cancelled">Cancelled</string>
+
+    <string name="action_book">Book</string>
+    <string name="action_call">Call</string>
+    <string name="action_sms">SMS</string>
+    <string name="action_share">Share</string>
+    <string name="action_map">Map</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_refuse">Refuse</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_block">Block</string>
+    <string name="action_unblock">Unblock</string>
+    <string name="action_view_ride">View ride</string>
+    <string name="action_cancel_booking">Cancel booking</string>
+    <string name="action_profile">My profile</string>
+    <string name="action_help">Help</string>
+    <string name="action_logout">Log out</string>
+    <string name="confirm_delete_ride">Delete this ride and its bookings?</string>
+    <string name="confirm_delete_user">Delete this user and all their data?</string>
+
+    <string name="sms_body_passenger">Hello, I am interested in your ride %1$s on %2$s (Student CarPool).</string>
+    <string name="sms_body_driver">Hello, about your booking for the ride %1$s (Student CarPool).</string>
+    <string name="share_text">Carpool %1$s on %2$s at %3$s with %4$s — available on Student CarPool!</string>
+
+    <string name="role_admin">Administrator</string>
+    <string name="role_student">Student</string>
+    <string name="stat_students">Registered students</string>
+    <string name="stat_rides">Published rides</string>
+    <string name="stat_pending">Pending bookings</string>
+    <string name="stat_accepted">Accepted bookings</string>
+    <string name="stat_refused">Refused bookings</string>
+    <string name="stat_cancelled">Cancelled bookings</string>
+
+    <string name="help_intro">Find the video tutorial, the user manual (PDF) and the language setting here.</string>
+    <string name="help_video">▶ Video tutorial</string>
+    <string name="help_audio">🔊 Play notification sound</string>
+    <string name="help_pdf">📄 User manual (PDF)</string>
+    <string name="help_language">App language</string>
+
+    <string name="notif_channel">Carpooling</string>
+    <string name="notif_channel_desc">Bookings and ride reminders</string>
+    <string name="notif_new_booking_title">New booking</string>
+    <string name="notif_new_booking_text">%1$s wants to book your ride %2$s.</string>
+    <string name="notif_accepted_title">Booking accepted</string>
+    <string name="notif_accepted_text">Your seat for %1$s is confirmed.</string>
+    <string name="notif_reminder_title">Ride reminder</string>
+    <string name="notif_reminder_text">Don\'t forget your ride %1$s (%2$s).</string>
+
+    <string name="err_fields">Please fill in all fields</string>
+    <string name="err_credentials">Wrong email or password</string>
+    <string name="err_blocked">This account has been blocked by the administrator</string>
+    <string name="err_email">Invalid email address</string>
+    <string name="err_password">Password must be at least 6 characters</string>
+    <string name="err_email_taken">This email is already in use</string>
+    <string name="err_number">Invalid number of seats (1–8) or price</string>
+    <string name="err_own_ride">You cannot book your own ride</string>
+    <string name="err_no_seats">Not enough seats available</string>
+    <string name="err_already_booked">You already have a booking on this ride</string>
+    <string name="err_no_app">No app available for this action</string>
+    <string name="err_no_video">Add a video res/raw/tutorial.mp4 to enable the tutorial</string>
+</resources>

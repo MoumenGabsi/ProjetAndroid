@@ -2,25 +2,69 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Appel direct (ACTION_CALL) et notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ProjetAndroid">
+        android:theme="@style/Theme.ProjetAndroid"
+        tools:targetApi="33">
+
+        <!-- Écran de connexion : point d'entrée -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".view.RegisterActivity" android:label="@string/title_register" />
+        <activity android:name=".view.RideListActivity" android:label="@string/title_rides" />
+        <activity android:name=".view.PublishRideActivity" android:label="@string/title_publish" />
+        <activity android:name=".view.RideDetailActivity" android:label="@string/title_detail" />
+        <activity android:name=".view.MyBookingsActivity" android:label="@string/title_my_bookings" />
+        <activity android:name=".view.AdminActivity" android:label="@string/title_admin" />
+        <activity android:name=".view.StatsActivity" android:label="@string/title_stats" />
+        <activity android:name=".view.ProfileActivity" android:label="@string/title_profile" />
+        <activity android:name=".view.HelpActivity" android:label="@string/title_help" />
+
+        <!-- Service de rappel de trajet -->
+        <service
+            android:name=".service.RideReminderService"
+            android:exported="false" />
+
+        <!-- Partage du manuel PDF avec les lecteurs PDF externes -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Mémorise la langue choisie (Android < 13) -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 
 </manifest>

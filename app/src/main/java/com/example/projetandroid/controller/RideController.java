@@ -1,0 +1,40 @@
+package com.example.projetandroid.controller;
+
+import android.content.Context;
+
+import com.example.projetandroid.R;
+import com.example.projetandroid.dao.RideDao;
+import com.example.projetandroid.model.Ride;
+
+import java.util.List;
+
+/** Contrôleur : publication, recherche et suppression de trajets. */
+public class RideController {
+    private final RideDao rideDao;
+
+    public RideController(Context context) { rideDao = new RideDao(context); }
+
+    /** @return 0 si OK, sinon l'id du message d'erreur. */
+    public int publish(long driverId, String from, String to, String date, String time, String seats, String price) {
+        if (from.isEmpty() || to.isEmpty() || date.isEmpty() || time.isEmpty() || seats.isEmpty() || price.isEmpty())
+            return R.string.err_fields;
+        int nb;
+        double p;
+        try {
+            nb = Integer.parseInt(seats);
+            p = Double.parseDouble(price);
+        } catch (NumberFormatException e) {
+            return R.string.err_number;
+        }
+        if (nb < 1 || nb > 8 || p < 0) return R.string.err_number;
+        rideDao.insert(new Ride(driverId, from.trim(), to.trim(), date, time, nb, p));
+        return 0;
+    }
+
+    public List<Ride> search(String q) { return rideDao.search(q); }
+    public List<Ride> myRides(long driverId) { return rideDao.findByDriver(driverId); }
+    public List<Ride> all() { return rideDao.findAll(); }
+    public Ride get(long id) { return rideDao.findById(id); }
+    public void delete(long id) { rideDao.delete(id); }
+    public int count() { return rideDao.count(); }
+}
