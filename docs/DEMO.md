@@ -2,6 +2,7 @@
 
 ## Avant d'entrer en salle (checklist)
 - [ ] Émulateur (ou téléphone) démarré, **internet OK** (carte + Firebase).
+- [ ] Base Firebase vidée (console Firebase → Realtime Database → supprimer `rides` et `bookings`) pour repartir des données de démonstration.
 - [ ] Application installée, **langue de l'émulateur en français** (sinon : Aide → Français).
 - [ ] App réinitialisée : `adb shell pm clear com.example.projetandroid` puis
       `adb shell pm grant com.example.projetandroid android.permission.POST_NOTIFICATIONS`.
