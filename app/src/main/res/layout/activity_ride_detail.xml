@@ -51,6 +51,29 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Carte OpenStreetMap (osmdroid) : départ, destination et itinéraire -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/map_height"
+        android:layout_marginTop="8dp">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tv_route_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="6dp"
+            android:background="@drawable/bg_card"
+            android:padding="6dp"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
     <!-- Contact du conducteur : Intents implicites -->
     <LinearLayout
         android:id="@+id/layout_contact"

@@ -26,7 +26,17 @@ import com.example.projetandroid.model.Booking;
 import com.example.projetandroid.model.Ride;
 import com.example.projetandroid.model.User;
 import com.example.projetandroid.service.RideReminderService;
+import com.example.projetandroid.util.GeoService;
 import com.example.projetandroid.util.NotificationHelper;
+
+import org.osmdroid.config.Configuration;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.views.overlay.CopyrightOverlay;
+import org.osmdroid.util.BoundingBox;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.Polyline;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,13 +56,26 @@ public class RideDetailActivity extends BaseActivity {
     private User user;
     private Ride ride;
     private String phoneToCall;
+    private MapView map;
+    private boolean mapLoaded;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         user = new AuthController(this).currentUser();
         if (user == null) { logout(); return; }
+        // osmdroid : identifiant HTTP exigé par les serveurs de tuiles OpenStreetMap
+        Configuration.getInstance().setUserAgentValue("CoVoitEtudiant/1.0");
         setContentView(R.layout.activity_ride_detail);
+        map = findViewById(R.id.map);
+        // Tuiles OpenStreetMap standard (Mapnik)
+        map.setTileSource(TileSourceFactory.MAPNIK);
+        CopyrightOverlay copyright = new CopyrightOverlay(this);
+        copyright.setAlignRight(true);
+        map.getOverlays().add(copyright);
+        map.setMultiTouchControls(true);
+        map.getController().setZoom(7.0);
+        map.getController().setCenter(new GeoPoint(35.8, 10.0));
         rideController = new RideController(this);
         bookingController = new BookingController(this);
 
@@ -73,13 +96,67 @@ public class RideDetailActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (map != null) map.onResume();
         if (rideController != null) load();
+    }
+
+    @Override
+    protected void onPause() {
+        if (map != null) map.onPause();
+        super.onPause();
+    }
+
+    /** Géocode les villes et trace l'itinéraire dans un thread secondaire. */
+    private void showMap() {
+        if (mapLoaded) return;
+        mapLoaded = true;
+        final Ride r = ride;
+        new Thread(() -> {
+            GeoPoint from = GeoService.locate(this, r.getDeparture());
+            GeoPoint to = GeoService.locate(this, r.getDestination());
+            GeoService.Route route = (from != null && to != null) ? GeoService.route(from, to) : null;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                List<GeoPoint> bounds = new ArrayList<>();
+                if (from != null) { addMarker(from, getString(R.string.map_departure), r.getDeparture()); bounds.add(from); }
+                if (to != null) { addMarker(to, getString(R.string.map_destination), r.getDestination()); bounds.add(to); }
+                if (route != null) {
+                    Polyline line = new Polyline(map);
+                    line.setPoints(route.points);
+                    line.getOutlinePaint().setColor(ContextCompat.getColor(this, R.color.primary));
+                    line.getOutlinePaint().setStrokeWidth(10f);
+                    map.getOverlays().add(0, line);
+                    TextView info = findViewById(R.id.tv_route_info);
+                    info.setText(route.road ? getString(R.string.route_info, route.km, route.minutes)
+                            : getString(R.string.route_info_straight, route.km));
+                    info.setVisibility(View.VISIBLE);
+                    bounds = route.points;
+                }
+                if (bounds.size() == 1) {
+                    map.getController().setZoom(13.0);
+                    map.getController().setCenter(bounds.get(0));
+                } else if (bounds.size() > 1) {
+                    final BoundingBox box = BoundingBox.fromGeoPointsSafe(bounds);
+                    map.post(() -> map.zoomToBoundingBox(box.increaseByScale(1.3f), false));
+                }
+                map.invalidate();
+            });
+        }).start();
+    }
+
+    private void addMarker(GeoPoint p, String title, String city) {
+        Marker m = new Marker(map);
+        m.setPosition(p);
+        m.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+        m.setTitle(title + " : " + city);
+        map.getOverlays().add(m);
     }
 
     private void load() {
         ride = rideController.get(getIntent().getLongExtra(EXTRA_RIDE_ID, -1));
         if (ride == null) { finish(); return; }
         boolean isDriver = ride.getDriverId() == user.getId();
+        showMap();
 
         ((TextView) findViewById(R.id.tv_route)).setText(ride.getRoute());
         ((TextView) findViewById(R.id.tv_when)).setText(getString(R.string.ride_when, ride.getDate(), ride.getTime()));

@@ -110,6 +110,11 @@
     <string name="notif_reminder_title">تذكير بالرحلة</string>
     <string name="notif_reminder_text">لا تنس رحلتك %1$s (%2$s).</string>
 
+    <string name="route_info">المسار: %1$.0f كم · ~%2$.0f دقيقة</string>
+    <string name="route_info_straight">المسافة المباشرة: %1$.0f كم</string>
+    <string name="map_departure">الانطلاق</string>
+    <string name="map_destination">الوجهة</string>
+
     <string name="err_fields">يرجى ملء جميع الحقول</string>
     <string name="err_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
     <string name="err_blocked">تم حظر هذا الحساب من قبل المدير</string>

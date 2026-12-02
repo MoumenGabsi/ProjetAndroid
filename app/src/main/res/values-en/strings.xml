@@ -102,6 +102,11 @@
     <string name="notif_reminder_title">Ride reminder</string>
     <string name="notif_reminder_text">Don\'t forget your ride %1$s (%2$s).</string>
 
+    <string name="route_info">Route: %1$.0f km · ~%2$.0f min</string>
+    <string name="route_info_straight">Straight-line distance: %1$.0f km</string>
+    <string name="map_departure">Departure</string>
+    <string name="map_destination">Destination</string>
+
     <string name="err_fields">Please fill in all fields</string>
     <string name="err_credentials">Wrong email or password</string>
     <string name="err_blocked">This account has been blocked by the administrator</string>

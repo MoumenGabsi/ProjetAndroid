@@ -111,6 +111,12 @@
     <string name="notif_reminder_title">Rappel de trajet</string>
     <string name="notif_reminder_text">N\'oubliez pas votre trajet %1$s (%2$s).</string>
 
+    <!-- Carte -->
+    <string name="route_info">Itinéraire : %1$.0f km · ~%2$.0f min</string>
+    <string name="route_info_straight">Distance à vol d\'oiseau : %1$.0f km</string>
+    <string name="map_departure">Départ</string>
+    <string name="map_destination">Destination</string>
+
     <!-- Erreurs -->
     <string name="err_fields">Veuillez remplir tous les champs</string>
     <string name="err_credentials">E-mail ou mot de passe incorrect</string>
