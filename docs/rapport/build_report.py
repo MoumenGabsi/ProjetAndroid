@@ -392,7 +392,7 @@ la base : elles appellent des <b>contrôleurs</b> qui appliquent les règles mé
 <div class="diagram">{ea_diagram()}</div>
 <h3>6.2 Modèle relationnel (SQLite)</h3>
 <ul>
-<li><b>users</b> (<u>id</u>, name, email UNIQUE, password, phone, role ∈ {ADMIN, STUDENT, DRIVER}, blocked)</li>
+<li><b>users</b> (<u>id</u>, name, email UNIQUE, password, phone, role ∈ {{ADMIN, STUDENT, DRIVER}}, blocked)</li>
 <li><b>rides</b> (<u>id</u>, #driver_id → users.id, departure, destination, date, time, seats_total, seats_left, price, remote_key UNIQUE)</li>
 <li><b>bookings</b> (<u>id</u>, #ride_id → rides.id, #passenger_id → users.id, seats, status, remote_key UNIQUE)</li>
 </ul>
